@@ -658,7 +658,8 @@
   let resVisible=false, scrolled=false;
   let typing=false;
   function upd(){ bar.classList.toggle("off", resVisible || !scrolled || typing); }
-  document.addEventListener("focusin",e=>{ if(e.target.matches("input,select")){ typing=true; upd(); } });
+  // 文字を打つ欄（キーボードが出る欄）にいる間だけ隠す。選択肢・チェックは選んだあともフォーカスが残るので対象外
+  document.addEventListener("focusin",e=>{ if(e.target.matches("input:not([type=checkbox]):not([type=radio])")){ typing=true; upd(); } });
   document.addEventListener("focusout",()=>{ typing=false; upd(); });
   new IntersectionObserver(es=>{ resVisible=es[0].isIntersecting; upd(); },{threshold:0.15}).observe(res);
   window.addEventListener("scroll",()=>{ scrolled = window.scrollY > 200; upd(); },{passive:true});
@@ -1222,7 +1223,8 @@
   let resVisible=false, scrolled=false;
   let typing=false;
   function upd(){ bar.classList.toggle("off", resVisible || !scrolled || typing); }
-  document.addEventListener("focusin",e=>{ if(e.target.matches("input,select")){ typing=true; upd(); } });
+  // 文字を打つ欄（キーボードが出る欄）にいる間だけ隠す。選択肢・チェックは選んだあともフォーカスが残るので対象外
+  document.addEventListener("focusin",e=>{ if(e.target.matches("input:not([type=checkbox]):not([type=radio])")){ typing=true; upd(); } });
   document.addEventListener("focusout",()=>{ typing=false; upd(); });
   new IntersectionObserver(es=>{ resVisible=es[0].isIntersecting; upd(); },{threshold:0.15}).observe(res);
   window.addEventListener("scroll",()=>{ scrolled = window.scrollY > 200; upd(); },{passive:true});
@@ -1791,7 +1793,8 @@
   let resVisible=false, scrolled=false;
   let typing=false;
   function upd(){ bar.classList.toggle("off", resVisible || !scrolled || typing); }
-  document.addEventListener("focusin",e=>{ if(e.target.matches("input,select")){ typing=true; upd(); } });
+  // 文字を打つ欄（キーボードが出る欄）にいる間だけ隠す。選択肢・チェックは選んだあともフォーカスが残るので対象外
+  document.addEventListener("focusin",e=>{ if(e.target.matches("input:not([type=checkbox]):not([type=radio])")){ typing=true; upd(); } });
   document.addEventListener("focusout",()=>{ typing=false; upd(); });
   new IntersectionObserver(es=>{ resVisible=es[0].isIntersecting; upd(); },{threshold:0.15}).observe(res);
   window.addEventListener("scroll",()=>{ scrolled = window.scrollY > 200; upd(); },{passive:true});
